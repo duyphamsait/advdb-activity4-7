@@ -1,0 +1,45 @@
+============================================================
+Group 7 - Prairie Pantry Grocers
+Part 3 - Analytics and Dashboards
+============================================================
+
+[1] Connecting to PostgreSQL...
+Database: retail_dw
+Connection successful.
+
+[2] Loading sales data...
+ sales_lines  total_transactions  net_units_sold  total_net_sales  average_transaction_value start_date   end_date
+        2160                 867            3396         42253.13                      48.73 2026-01-05 2026-03-29
+
+[3] Loading inventory data...
+snapshot_date  total_units_on_hand  inventory_items  out_of_stock  low_stock  healthy_stock
+   2026-03-23                 2136               80             0         21             59
+
+[4] Validating analytical results...
+PASS: Sales by store | Actual: 42253.13 | Expected: 42253.13
+PASS: Weekly sales | Actual: 42253.13 | Expected: 42253.13
+PASS: Sales by category | Actual: 42253.13 | Expected: 42253.13
+PASS: Inventory by store | Actual: 2136 | Expected: 2136
+PASS: Inventory by category | Actual: 2136 | Expected: 2136
+PASS: Inventory status total | Actual: 80 | Expected: 80
+PASS: Low stock by store | Actual: 21 | Expected: 21
+PASS: Out of stock by store | Actual: 0 | Expected: 0
+PASS: Restocking priority records | Actual: 21 | Expected: 21
+
+[5] Creating sales dashboard...
+HTML: dashboards/sales_dashboard.html
+PNG:  screenshots/sales_dashboard.png
+
+[6] Creating inventory dashboard...
+HTML: dashboards/inventory_dashboard.html
+PNG:  screenshots/inventory_dashboard.png
+
+[7] Exporting validation evidence...
+Evidence: evidence/analytics/validation.txt
+
+============================================================
+Analytics completed successfully.
+All analytical validations passed.
+Two dashboards created.
+Database data was not modified.
+============================================================

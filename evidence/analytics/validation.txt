@@ -1,0 +1,116 @@
+GROUP 7 - PRAIRIE PANTRY GROCERS
+PART 3 - ANALYTICS VALIDATION
+============================================================
+
+SALES SUMMARY
+ sales_lines  total_transactions  net_units_sold  total_net_sales  average_transaction_value start_date   end_date
+        2160                 867            3396         42253.13                      48.73 2026-01-05 2026-03-29
+
+SALES BY STORE
+store_name  net_sales
+ Riverside   10799.69
+ Northgate   10672.06
+  Downtown   10413.48
+ Westhills   10367.90
+
+WEEKLY SALES
+week_start  net_sales
+2026-01-05    3293.51
+2026-01-12    2829.02
+2026-01-19    3445.49
+2026-01-26    3516.66
+2026-02-02    3700.72
+2026-02-09    3616.46
+2026-02-16    3737.67
+2026-02-23    3419.75
+2026-03-02    3554.41
+2026-03-09    3912.34
+2026-03-16    3387.24
+2026-03-23    3839.86
+
+TOP 5 PRODUCTS
+   product_name  net_units_sold  net_sales
+        Spinach             162    4971.78
+       Avocados             178    4234.62
+Laundry pods 30             185    3344.80
+   Yogurt 650 g             173    2979.06
+    Apples 1 kg             170    2896.80
+
+SALES BY CATEGORY
+ category  net_sales
+  Produce   15614.27
+   Pantry    8769.27
+Household    7737.80
+    Dairy    6896.79
+   Bakery    3235.00
+
+INVENTORY SUMMARY
+snapshot_date  total_units_on_hand  inventory_items  out_of_stock  low_stock  healthy_stock
+   2026-03-23                 2136               80             0         21             59
+
+INVENTORY BY STORE
+store_name  units_on_hand  out_of_stock  low_stock  healthy_stock
+  Downtown            451             0          7             13
+ Northgate            518             0          5             15
+ Riverside            607             0          5             15
+ Westhills            560             0          4             16
+
+WEEKLY RESTOCKING
+snapshot_date  restocked_units
+   2026-01-05              168
+   2026-01-12              300
+   2026-01-19              204
+   2026-01-26              264
+   2026-02-02              168
+   2026-02-09              192
+   2026-02-16              228
+   2026-02-23              300
+   2026-03-02              216
+   2026-03-09              168
+   2026-03-16              288
+   2026-03-23              288
+
+RESTOCKING PRIORITIES
+store_name    product_name  on_hand  reorder_point  stock_gap
+  Downtown     Apples 1 kg        1             20         19
+  Downtown    Yogurt 650 g        2             20         18
+ Riverside         Bananas        2             20         18
+ Westhills   Olive oil 1 L        3             20         17
+ Northgate    Butter 454 g        1             17         16
+  Downtown   Cheddar 400 g        2             15         13
+  Downtown Laundry pods 30        3             11          8
+ Northgate   Cheddar 400 g        6             14          8
+ Riverside    Carrots 2 lb        3             11          8
+ Riverside Laundry pods 30       10             17          7
+  Downtown        Bagels 6       10             16          6
+ Westhills         Spinach        5             11          6
+  Downtown       Rice 2 kg        4              9          5
+ Northgate       Oats 1 kg        5             10          5
+ Riverside  Paper towels 6        6             11          5
+ Westhills    Croissants 4       13             18          5
+ Riverside  Sourdough loaf        7             10          3
+  Downtown       Oats 1 kg       15             17          2
+ Northgate         Spinach       11             13          2
+ Northgate  Paper towels 6       19             20          1
+ Westhills     Apples 1 kg       10             11          1
+
+INVENTORY BY CATEGORY
+ category  units_on_hand
+   Pantry            536
+  Produce            521
+    Dairy            472
+   Bakery            336
+Household            271
+
+VALIDATION RESULTS
+PASS: Sales by store | Actual: 42253.13 | Expected: 42253.13
+PASS: Weekly sales | Actual: 42253.13 | Expected: 42253.13
+PASS: Sales by category | Actual: 42253.13 | Expected: 42253.13
+PASS: Inventory by store | Actual: 2136 | Expected: 2136
+PASS: Inventory by category | Actual: 2136 | Expected: 2136
+PASS: Inventory status total | Actual: 80 | Expected: 80
+PASS: Low stock by store | Actual: 21 | Expected: 21
+PASS: Out of stock by store | Actual: 0 | Expected: 0
+PASS: Restocking priority records | Actual: 21 | Expected: 21
+
+All analytical validations passed.
