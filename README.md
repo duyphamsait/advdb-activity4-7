@@ -173,11 +173,109 @@ The setup script can be run again without dropping existing tables. It does not 
 
 ## 9. ETL and Data Integration
 
-**TODO**
+The ETL (Extract, Transform, Load) process integrates the original CSV files into the PostgreSQL retail data warehouse.
+
+The ETL process is implemented in scripts/02_etl.py and consists of three main stages:
+
+Extract
+
+Read the five source CSV files: stores, products, customers, sales and inventory.
+
+Load the source data using Python Pandas.
+
+Check that the required source files are available before processing.
+
+Transform
+
+Clean and prepare the source data before loading it into the warehouse.
+
+Handle missing values and inconsistent data.
+
+Convert columns into appropriate data types.
+
+Validate important fields and relationships between records.
+
+Prepare the data to match the warehouse dimension and fact table structures.
+
+Load
+
+Load the transformed data into the PostgreSQL dw schema.
+
+Populate the four dimension tables: dim_date, dim_store, dim_product and dim_customer.
+
+Populate the two fact tables: fact_sales and fact_inventory.
+
+Maintain primary key and foreign key relationships.
+
+The ETL process uses Pandas and SQLAlchemy with the Psycopg PostgreSQL driver.
+
+After loading, the warehouse data can be used for analytical queries, reporting and visualization.
 
 ## 10. Analytics and Visualization
 
-**TODO**
+The analytics component uses SQL queries and Python to analyze the retail data stored in the PostgreSQL data warehouse.
+
+The analytical script is located at scripts/03_analytics.py. It connects to the warehouse, executes SQL queries, exports results to CSV files and generates visualizations using Plotly.
+
+Analytical Queries
+
+The following analyses are used to support business decision-making:
+
+Monthly Sales Trends: Examines monthly revenue, quantities sold and transaction activity to identify sales patterns over time.
+
+Sales by Store: Compares revenue and sales activity across the four store locations to identify high-performing locations.
+
+Sales by Product Category: Analyzes revenue and units sold across product categories to identify which categories contribute most to overall sales.
+
+Top 10 Products: Identifies the ten products generating the highest sales revenue to help management understand product performance.
+
+Customer Loyalty Analysis: Compares sales revenue and purchasing activity across customer loyalty tiers to understand customer segments.
+
+Inventory Analysis: Examines the latest inventory snapshot and identifies products with stock levels below their reorder points.
+
+Visualizations and Dashboard
+
+Plotly is used to generate visual representations of the analytical results.
+
+The planned visualizations include:
+
+Monthly sales revenue line chart.
+
+Sales revenue by store bar chart.
+
+Sales revenue by product category bar chart.
+
+Top 10 products bar chart.
+
+Inventory status chart.
+
+Inventory shortage chart.
+
+An interactive dashboard combines the main visualizations to provide an overview of the company's sales and inventory performance.
+
+Output Files
+
+The analytics script saves its results in the following locations:
+
+screenshots/ – PNG charts for the project report and presentation.
+
+reports/analytics/ – CSV exports of analytical query results and an interactive HTML dashboard.
+
+Business Insights
+
+The analytical results can help Prairie Pantry Grocers:
+
+Identify monthly sales trends and changes in revenue.
+
+Compare store performance and identify locations that may need improvement.
+
+Understand which product categories and individual products generate the most revenue.
+
+Evaluate purchasing activity across customer loyalty tiers.
+
+Identify inventory shortages and products that may require restocking.
+
+These insights can support better inventory planning, product selection and business decisions.
 
 ## 11. Team Responsibilities
 
@@ -194,10 +292,44 @@ The final contribution table will reflect the actual work completed by each memb
 
 ## 12. Cloud Deployment and Security
 
-**TODO**
+The project uses PostgreSQL as its relational database management system and Python for database setup, ETL processing and analytics.
+
+The current development environment uses a locally hosted PostgreSQL database named retail_dw.
+
+The project can be deployed to a cloud-hosted PostgreSQL service in the future. A cloud deployment would allow team members to access the same warehouse remotely without maintaining separate local database copies.
+
+Possible deployment options include:
+
+Amazon Web Services (AWS) RDS for PostgreSQL.
+
+Microsoft Azure Database for PostgreSQL.
+
+Google Cloud SQL for PostgreSQL.
+
+A cloud deployment would require updating the database connection settings and configuring secure network access.
+
+Database Security
+
+The following security practices are recommended:
+
+Credential Protection: Database usernames and passwords are stored in a local .env file instead of being written directly into Python scripts.
+
+GitHub Protection: The .env file is excluded from GitHub using .gitignore. Only .env.example is included in the repository.
+
+Access Control: Database users should receive only the permissions required for their responsibilities.
+
+Network Security: Cloud database connections should use encrypted connections and restrict access to authorized IP addresses or networks.
+
+Data Protection: Regular database backups should be maintained to reduce the risk of data loss.
+
+Secure Configuration: Database credentials should never be shared publicly or committed to the GitHub repository.
+
+These practices help protect the warehouse, maintain data integrity and reduce unauthorized access.
 
 ## 13. AI Usage
 
 ChatGPT was used to brainstorm the warehouse design, troubleshoot setup issues and draft this README.
 
-**TODO:** Update this disclosure with any additional AI usage before submission.
+AI assistance was used for brainstorming the dimensional warehouse design, troubleshooting PostgreSQL and Python setup issues, assisting with analytical SQL queries, developing the Python analytics script and improving the project README documentation.
+
+All generated code and documentation should be reviewed and tested by the team before submission. The team remains responsible for verifying the accuracy of the SQL queries, Python scripts, database results and final project deliverables.
