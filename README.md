@@ -98,9 +98,6 @@ advdb-activity4-7/
 │   ├── sales_dashboard.png
 │   └── inventory_dashboard.png
 ├── evidence/
-│   ├── etl/
-│   │   ├── run_1.txt
-│   │   └── run_2.txt
 │   └── analytics/
 │       ├── run_1.txt
 │       ├── run_2.txt
@@ -332,10 +329,11 @@ The ETL process was tested for:
 
 The script was run twice. Both runs produced identical console output.
 
-Testing evidence:
+ETL validation is summarized above. The available run logs and validation evidence are for the analytics stage:
 
-- [ETL Run 1](evidence/etl/run_1.txt)
-- [ETL Run 2](evidence/etl/run_2.txt)
+- [Analytics Run 1](evidence/analytics/run_1.txt)
+- [Analytics Run 2](evidence/analytics/run_2.txt)
+- [Analytics Validation Results](evidence/analytics/validation.txt)
 
 ## 3. Analytics and Visualization
 
@@ -630,7 +628,6 @@ On other operating systems, open the HTML files directly in a web browser.
 |---|---|
 | dashboards/ | Interactive HTML dashboards |
 | screenshots/ | Dashboard images |
-| evidence/etl/ | ETL testing results |
 | evidence/analytics/ | Analytics testing and validation results |
 
 ## 5. Team Contributions
